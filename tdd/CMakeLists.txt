@@ -1,0 +1,14 @@
+cmake_minimum_required(VERSION 4.0)
+project(technical_assessment_tests)
+
+set(CMAKE_CXX_STANDARD 17)
+
+find_package(GTest REQUIRED)
+
+set(source_files
+    tests/test_motor.cpp
+    tests/test_controller.cpp
+)
+
+add_executable(technical_assessment_tests main.cpp "${source_files}")
+target_link_libraries(technical_assessment_tests GTest::gtest)

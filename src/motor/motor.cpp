@@ -1,4 +1,5 @@
 #include "motor.hpp"
+#include "signal.hpp"
 
 #include <cmath>
 
@@ -68,6 +69,7 @@ void Motor::update_state_of_charge() noexcept {
         m_charge = 0.0f; // nothing left in the battery
         m_rpm = 0;
         m_enabled = false;
+        set_time_to_stop();
     }
     m_accumulated_use = 0.0f;
     m_use_increments = 0.0f;

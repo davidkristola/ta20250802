@@ -7,7 +7,10 @@ set(source_files
     motor/motor.cpp
     motor/formatter.cpp
     motor/telemetry.cpp
+    motor/signal.cpp
+    motor/runner.cpp
     controller/controller.cpp
+    controller/runner.cpp
     ipc/channel.cpp
 )
 

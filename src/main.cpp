@@ -1,19 +1,43 @@
 
-#include "motor/motor.hpp"
-#include "motor/telemetry.hpp"
+#include "ipc/channel.hpp"
+#include "motor/runner.hpp"
+#include "controller/runner.hpp"
 
 #include <iostream>
-#include <thread>
-#include <chrono>
-using namespace std::chrono_literals;
+#include <vector>
 
 int main(int argc, char **argv) {
-    ta::Motor m;
-    ta::Telemetry t{"telemetry.txt", m};
     std::cout << "running\n";
-    t.start();
-    t.emit();
-    std::this_thread::sleep_for(2000ms);
-    t.emit();
+    std::vector<ta::Command> commands;
+    commands.push_back(ta::EnableCommand{});
+    commands.push_back(ta::SpeedCommand{-3000});
+    commands.push_back(ta::SpeedCommand{-2000});
+    commands.push_back(ta::SpeedCommand{-1000});
+    commands.push_back(ta::SpeedCommand{ 0000});
+    commands.push_back(ta::SpeedCommand{ 1000});
+    commands.push_back(ta::SpeedCommand{ 2000});
+    commands.push_back(ta::SpeedCommand{ 3000});
+    commands.push_back(ta::SpeedCommand{ 2000});
+    commands.push_back(ta::SpeedCommand{ 1000});
+    commands.push_back(ta::SpeedCommand{ 0000});
+    commands.push_back(ta::SpeedCommand{-1000});
+    commands.push_back(ta::SpeedCommand{-2000});
+    commands.push_back(ta::SpeedCommand{-3000});
+    commands.push_back(ta::SpeedCommand{-2000});
+    commands.push_back(ta::SpeedCommand{-1000});
+    commands.push_back(ta::SpeedCommand{ 0000});
+    commands.push_back(ta::SpeedCommand{ 1000});
+    commands.push_back(ta::SpeedCommand{ 2000});
+    commands.push_back(ta::SpeedCommand{ 3000});
+    commands.push_back(ta::SpeedCommand{ 2000});
+    commands.push_back(ta::SpeedCommand{ 1000});
+    ta::Channel channel;
+    ta::ControllerRunner controller(channel, commands);
+    controller.start();
+    std::cout << "controller started\n";
+    ta::MotorRunner motor(channel, "telemetry.txt");
+    motor.start();
+    std::cout << "motor started\n";
+    controller.stop();
     return 0;
 }

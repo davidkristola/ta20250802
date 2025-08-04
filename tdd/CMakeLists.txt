@@ -8,6 +8,7 @@ find_package(GTest REQUIRED)
 set(source_files
     ../src/motor/motor.cpp
     ../src/motor/formatter.cpp
+    ../src/motor/signal.cpp
     ../src/controller/controller.cpp
     ../src/ipc/channel.cpp
     tests/test_motor.cpp

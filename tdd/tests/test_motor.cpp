@@ -1,4 +1,5 @@
 #include "motor/motor.hpp"
+#include "motor/signal.hpp"
 
 #include "gtest/gtest.h"
 
@@ -93,4 +94,25 @@ TEST(Motor, complex_discharge_profile) {
     uut.update_state_of_charge();
 
     EXPECT_EQ((100.0f - (60.0f / 250.0f)), uut.state_of_charge());
+}
+
+TEST(Motor, not_done_yet) {
+    ta::Motor uut;
+    uut.step();
+    EXPECT_FALSE(ta::time_to_stop());
+}
+
+TEST(Motor, no_more_charge) {
+    ta::Motor uut;
+    uut.enable();
+    uut.step();
+    uut.set_speed(2000);
+    for (int i = 1; i < 1000; ++i) {
+        uut.step();
+        if ((i % 10) == 0) {
+            uut.update_state_of_charge();
+        }
+    }
+    EXPECT_EQ(0.0f, uut.state_of_charge());
+    EXPECT_TRUE(ta::time_to_stop());
 }

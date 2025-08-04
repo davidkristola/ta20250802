@@ -8,9 +8,11 @@ find_package(GTest REQUIRED)
 set(source_files
     ../src/motor/motor.cpp
     ../src/motor/formatter.cpp
+    ../src/controller/controller.cpp
     tests/test_motor.cpp
     tests/test_formatter.cpp
     tests/test_controller.cpp
+    tests/test_commands.cpp
 )
 
 add_executable(technical_assessment_tests main.cpp "${source_files}")

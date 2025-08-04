@@ -6,6 +6,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(source_files
     motor/motor.cpp
     motor/formatter.cpp
+    motor/telemetry.cpp
     controller/controller.cpp
     ipc/channel.cpp
 )

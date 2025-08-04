@@ -8,6 +8,8 @@
 
 int main(int argc, char **argv) {
     std::cout << "running\n";
+    // The idea here was to have a parser that would read commands from a file
+    // and take in the file name from the command line
     std::vector<ta::Command> commands;
     commands.push_back(ta::EnableCommand{});
     commands.push_back(ta::SpeedCommand{-3000});
@@ -31,13 +33,11 @@ int main(int argc, char **argv) {
     commands.push_back(ta::SpeedCommand{ 3000});
     commands.push_back(ta::SpeedCommand{ 2000});
     commands.push_back(ta::SpeedCommand{ 1000});
+    commands.push_back(ta::SpeedCommand{ 0000});
     ta::Channel channel;
     ta::ControllerRunner controller(channel, commands);
-    controller.start();
-    std::cout << "controller started\n";
     ta::MotorRunner motor(channel, "telemetry.txt");
     motor.start();
-    std::cout << "motor started\n";
     controller.stop();
     return 0;
 }

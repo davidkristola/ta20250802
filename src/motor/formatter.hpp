@@ -5,7 +5,7 @@
 namespace ta {
 
 class Formatter {
-    float m_delta_time;
+    float m_delta;
     bool  m_on;
     short m_rpm;
     float m_soc;

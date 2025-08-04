@@ -7,6 +7,8 @@
 namespace ta {
 
 void MotorRunner::start() noexcept {
+    using std::chrono::operator""ms;
+    std::this_thread::sleep_for(10ms);
     std::thread motor(&MotorRunner::run_motor, this);
     std::thread telemetry(&MotorRunner::run_telemetry, this);
     motor.join();
@@ -48,7 +50,9 @@ void MotorRunner::step_motor(uint32_t step) noexcept {
         }
     } else {
         // check special exit criteria
-        if (m_motor.rpm() == 0) {
+        // But not too early because there could be
+        // a data race with the controller thread.
+        if ((step > 1U) && (m_motor.rpm() == 0)) {
             set_time_to_stop();
         }
     }

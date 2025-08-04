@@ -9,10 +9,12 @@ set(source_files
     ../src/motor/motor.cpp
     ../src/motor/formatter.cpp
     ../src/controller/controller.cpp
+    ../src/ipc/channel.cpp
     tests/test_motor.cpp
     tests/test_formatter.cpp
     tests/test_controller.cpp
     tests/test_commands.cpp
+    tests/test_channel.cpp
 )
 
 add_executable(technical_assessment_tests main.cpp "${source_files}")

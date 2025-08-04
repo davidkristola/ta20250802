@@ -7,6 +7,7 @@ set(source_files
     motor/motor.cpp
     motor/formatter.cpp
     controller/controller.cpp
+    ipc/channel.cpp
 )
 
 add_executable(technical_assessment main.cpp "${source_files}")

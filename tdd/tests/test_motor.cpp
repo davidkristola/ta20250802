@@ -38,8 +38,59 @@ TEST(Motor, deplete_charge) {
     ta::Motor uut;
     uut.enable();
     uut.set_speed(100);
-    for (int i = 0; i < 9; ++i) uut.step();
-    uut.step(true);
+    for (int i = 0; i < 10; ++i) uut.step();
+    uut.update_state_of_charge();
 
-    EXPECT_NE(100.0f, uut.state_of_charge());
+    EXPECT_EQ((100.0f - (100.0f / 250.0f)), uut.state_of_charge());
+}
+
+TEST(Motor, speed_goes_to_zero_on_disable) {
+    ta::Motor uut;
+    uut.enable();
+    uut.step();
+    uut.set_speed(100);
+    uut.step();
+    uut.disable();
+    uut.step();
+    EXPECT_FALSE(uut.is_enabled());
+    EXPECT_EQ(0, uut.rpm());
+}
+
+TEST(Motor, speed_limit_high) {
+    ta::Motor uut;
+    uut.enable();
+    uut.step();
+    uut.set_speed(2001);
+    uut.step();
+    EXPECT_EQ(2000, uut.rpm());
+}
+
+TEST(Motor, speed_limit_low) {
+    ta::Motor uut;
+    uut.enable();
+    uut.step();
+    uut.set_speed(-2001);
+    uut.step();
+    EXPECT_EQ(-2000, uut.rpm());
+}
+
+TEST(Motor, complex_discharge_profile) {
+    ta::Motor uut;
+    uut.enable();
+    uut.set_speed(100);
+    uut.step();
+    uut.step();
+    uut.step();
+    uut.set_speed(0);
+    uut.step();
+    uut.step();
+    uut.step();
+    uut.step();
+    uut.set_speed(-100);
+    uut.step();
+    uut.step();
+    uut.step();
+    uut.update_state_of_charge();
+
+    EXPECT_EQ((100.0f - (60.0f / 250.0f)), uut.state_of_charge());
 }

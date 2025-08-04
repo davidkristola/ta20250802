@@ -5,6 +5,7 @@ set(CMAKE_CXX_STANDARD 17)
 
 set(source_files
     motor/motor.cpp
+    motor/formatter.cpp
     controller/controller.cpp
 )
 

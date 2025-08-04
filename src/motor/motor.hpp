@@ -1,6 +1,6 @@
 #pragma once
 
-#include <cstdint>
+#include <mutex>
 
 namespace ta {
 
@@ -12,6 +12,7 @@ class Motor
     uint32_t m_error_count = 0U;
     float m_accumulated_use = 0.0f;
     float m_use_increments = 0.0f;
+    mutable std::mutex m_mutex;
 public:
     bool is_enabled() const noexcept;
     short rpm() const noexcept;
@@ -21,7 +22,11 @@ public:
     void disable() noexcept;
     void set_speed(short rpm) noexcept;
 
-    void step(bool update_soc = false) noexcept; // call at nominal processing rate AFTER setting commands
+    void step() noexcept; // call at nominal processing rate AFTER setting commands
+    void update_state_of_charge() noexcept;
+
+private:
+    short limit(short rpm) const noexcept;
 };
 
 } // namespace ta
